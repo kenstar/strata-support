@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - Strata</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    .brand-title { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); }
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    nav a.active, nav a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #082f49; }
+    h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 12px; }
+    h2 { font-size: 1.25rem; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; color: #f8fafc; }
+    p, li { color: #cbd5e1; }
+    .lead { font-size: 1.08rem; color: var(--muted); margin-bottom: 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 18px 0;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 10px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1220; border: 0; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ja"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+    body.en span[data-lang="ja"], body.en a[data-lang="ja"] { display: none; }
+</style>
+</head>
+<body>
+  <div class="container">
+    
+    <header>
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="Strata App Icon" />
+        <div>
+          <div class="brand-title">Strata</div>
+          <div class="brand-sub">Dual-Pane File Manager for iPhone &amp; iPad</div>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html" class=""><span data-lang="ja">ホーム</span><span data-lang="en">Home</span></a>
+        <a href="support.html" class=""><span data-lang="ja">サポート</span><span data-lang="en">Support</span></a>
+        <a href="privacy.html" class="active"><span data-lang="ja">プライバシーポリシー</span><span data-lang="en">Privacy</span></a>
+        <div class="lang-switch" aria-label="Language">
+          <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div data-lang="ja">
+        <h1>プライバシーポリシー</h1>
+        <p class="lead">最終更新日：2026年12月8日</p>
+
+        <div class="card">
+          <p><strong>概要：</strong>Strata（以下「本アプリ」）は、ユーザーのプライバシーを最優先に設計されています。開発者は、本アプリを通じて個人データ・利用履歴・ファイル内容・解析データを一切収集、保存、または第三者へ共有しません。</p>
+        </div>
+
+        <h2>1. 収集しないデータ</h2>
+        <ul>
+          <li>個人情報（氏名、メールアドレス、電話番号、位置情報など）</li>
+          <li>トラッキングデータ、広告識別子（IDFA）、第三者アナリティクス SDK による行動履歴</li>
+          <li>ユーザーが本アプリで閲覧・編集・暗号化・転送するファイルの内容やファイル名</li>
+        </ul>
+
+        <h2>2. 端末内でのデータ保存とセキュリティ</h2>
+        <p>本アプリの設定、ブックマーク、ネットワーク／クラウド接続プロファイルはすべてお使いの端末内にのみ保存されます。サーバーやクラウドのパスワード・認証トークンは、Apple が提供する暗号化領域である <strong>iOS Keychain</strong> に安全に保存され、開発者サーバーへ送信されることはありません。</p>
+
+        <h2>3. 外部サーバー・クラウドとの通信</h2>
+        <p>ユーザーが任意で SMB 2/3 サーバー、WebDAV サーバー、またはクラウドストレージ（Dropbox、Google Drive、Microsoft OneDrive）への接続を設定した場合、本アプリはお使いの端末からユーザーが指定した接続先へ直接通信を行います。開発者が管理する中継サーバーは存在しません。各クラウドサービス側のデータ取り扱いについては、各提供元のプライバシーポリシーをご確認ください。</p>
+
+        <h2>4. アプリが使用する権限について</h2>
+        <ul>
+          <li><strong>ローカルネットワーク（Local Network / Bonjour）</strong>：同一ネットワーク上の NAS やファイルサーバー（SMB / WebDAV）を自動検出・接続するためにのみ使用します。</li>
+          <li><strong>Face ID / Touch ID</strong>：ユーザーがアプリロック機能を有効にした場合の本人確認にのみ使用します。生体認証データは OS 内で処理され、本アプリが取得することはありません。</li>
+          <li><strong>ファイルとフォルダへのアクセス</strong>：ユーザーが明示的に選択した外部フォルダやファイルを閲覧・操作するために使用します。</li>
+        </ul>
+
+        <h2>5. プライバシーポリシーの変更</h2>
+        <p>本ポリシーの内容は、機能追加や法令の変更に応じて更新されることがあります。重要な変更がある場合は本ページにてお知らせします。</p>
+
+        <h2>6. お問い合わせ</h2>
+        <p>本プライバシーポリシーに関するご質問は、<a href="support.html">サポートページ</a>に記載の連絡先までお問い合わせください。</p>
+      </div>
+
+      <div data-lang="en">
+        <h1>Privacy Policy</h1>
+        <p class="lead">Last updated: December 8, 2026</p>
+
+        <div class="card">
+          <p><strong>Summary:</strong> Strata is built with privacy first. The developer does not collect, store, track, or share any personal data, analytics, usage telemetry, or file contents.</p>
+        </div>
+
+        <h2>1. Data We Do Not Collect</h2>
+        <ul>
+          <li>Personal information (such as name, email address, phone number, or location)</li>
+          <li>Advertising identifiers (IDFA), cross-app tracking, or third-party analytics</li>
+          <li>Contents or metadata of files you browse, edit, encrypt, or transfer</li>
+        </ul>
+
+        <h2>2. On-Device Storage &amp; Security</h2>
+        <p>App settings, bookmarks, and connection profiles are stored strictly on your device. Passwords and access tokens for network or cloud servers are stored securely in the system <strong>Apple Keychain</strong> and are never transmitted to developer servers.</p>
+
+        <h2>3. Direct Network &amp; Cloud Connections</h2>
+        <p>When you optionally configure SMB 2/3, WebDAV, or cloud storage (Dropbox, Google Drive, Microsoft OneDrive) connections, Strata communicates directly between your device and the server or provider you specify. There is no intermediary developer server. Please refer to each third-party service's privacy policy for how they handle your data.</p>
+
+        <h2>4. Device Permissions</h2>
+        <ul>
+          <li><strong>Local Network / Bonjour</strong>: Used solely to discover and connect to NAS and file servers (SMB / WebDAV) on your local network.</li>
+          <li><strong>Face ID / Touch ID</strong>: Used solely to unlock Strata when App Lock is enabled. Biometric authentication is handled entirely by iOS.</li>
+          <li><strong>Files &amp; Folders</strong>: Used only to access external folders or documents you explicitly select.</li>
+        </ul>
+
+        <h2>5. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy as features evolve. Any updates will be posted on this page with a revised date.</p>
+
+        <h2>6. Contact</h2>
+        <p>If you have any questions about this Privacy Policy, please reach out via our <a href="support.html">Support page</a>.</p>
+      </div>
+    </main>
+    
+    <footer>
+      <div>&copy; 2026 Kensaku Hoshi. All rights reserved.</div>
+      <div><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a></div>
+    </footer>
+
+  </div>
+  
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('strata-lang', lang); } catch (e) {}
+    }
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('strata-lang'); } catch (e) {}
+      var pref = saved || (navigator.language && navigator.language.startsWith('ja') ? 'ja' : 'en');
+      setLang(pref);
+    })();
+  </script>
+
+</body>
+</html>

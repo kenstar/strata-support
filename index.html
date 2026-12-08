@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strata - Dual-Pane File Manager for iPhone &amp; iPad</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    .brand-title { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); }
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    nav a.active, nav a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #082f49; }
+    h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 12px; }
+    h2 { font-size: 1.25rem; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; color: #f8fafc; }
+    p, li { color: #cbd5e1; }
+    .lead { font-size: 1.08rem; color: var(--muted); margin-bottom: 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 18px 0;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 10px;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1220; border: 0; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ja"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+    body.en span[data-lang="ja"], body.en a[data-lang="ja"] { display: none; }
+</style>
+</head>
+<body>
+  <div class="container">
+    
+    <header>
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="Strata App Icon" />
+        <div>
+          <div class="brand-title">Strata</div>
+          <div class="brand-sub">Dual-Pane File Manager for iPhone &amp; iPad</div>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html" class="active"><span data-lang="ja">ホーム</span><span data-lang="en">Home</span></a>
+        <a href="support.html" class=""><span data-lang="ja">サポート</span><span data-lang="en">Support</span></a>
+        <a href="privacy.html" class=""><span data-lang="ja">プライバシーポリシー</span><span data-lang="en">Privacy</span></a>
+        <div class="lang-switch" aria-label="Language">
+          <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div data-lang="ja">
+        <span class="badge">iPhone &amp; iPad 対応 / iOS 17.0+</span>
+        <h1>2画面で自在に操る、次世代ファイルマネージャー</h1>
+        <p class="lead">
+          Strata は、ローカルストレージ・外部フォルダ・アーカイブ（ZIP / TAR / GZIP）・NAS（SMB 2/3・WebDAV）・クラウドストレージを
+          デュアルペインで快適に管理できる iOS / iPadOS アプリです。
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="support.html">使い方・サポートを見る</a>
+          <a class="btn" href="privacy.html">プライバシーポリシー</a>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>デュアルペイン操作</h3>
+            <p>2つのフォルダを並べて表示し、ドラッグ＆ドロップやワンタップでコピー・移動・比較が行えます。</p>
+          </div>
+          <div class="card">
+            <h3>SMB 2/3 &amp; WebDAV</h3>
+            <p>Bonjour でローカルネットワーク上の NAS を自動検出。認証情報は Apple Keychain に安全に保護されます。</p>
+          </div>
+          <div class="card">
+            <h3>アーカイブ仮想閲覧</h3>
+            <p>ZIP / TAR / TAR.GZ / GZIP を解凍せずにフォルダ感覚で中身を確認・展開・作成できます。</p>
+          </div>
+          <div class="card">
+            <h3>暗号化 &amp; アプリロック</h3>
+            <p>AES-256-GCM によるファイル暗号化（.senc）と、Face ID / Touch ID / パスコードロックを標準搭載。</p>
+          </div>
+          <div class="card">
+            <h3>内蔵テキストエディタ</h3>
+            <p>Markdown、JSON、ソースコードなどのテキストファイルをアプリ内でそのまま編集・保存できます。</p>
+          </div>
+          <div class="card">
+            <h3>ストレージ解析 &amp; 検索</h3>
+            <p>フォルダごとの容量内訳を可視化するストレージ解析と、階層をまたいだ高速な再帰検索を備えています。</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-lang="en">
+        <span class="badge">For iPhone &amp; iPad / iOS 17.0+</span>
+        <h1>Desktop-Class Dual-Pane File Management on iOS</h1>
+        <p class="lead">
+          Strata brings local files, external folders, archives (ZIP / TAR / GZIP), NAS servers (SMB 2/3 &amp; WebDAV),
+          and cloud storage together in a clean, fast dual-pane workspace.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="support.html">Support &amp; FAQ</a>
+          <a class="btn" href="privacy.html">Privacy Policy</a>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Dual-Pane Workflow</h3>
+            <p>View two directories side by side and copy, move, or compare files with drag &amp; drop.</p>
+          </div>
+          <div class="card">
+            <h3>SMB 2/3 &amp; WebDAV</h3>
+            <p>Discover local NAS devices via Bonjour and store credentials securely in Apple Keychain.</p>
+          </div>
+          <div class="card">
+            <h3>Virtual Archive Browsing</h3>
+            <p>Browse inside ZIP, TAR, TAR.GZ, and GZIP archives like regular folders, or create new archives on device.</p>
+          </div>
+          <div class="card">
+            <h3>Encryption &amp; App Lock</h3>
+            <p>Protect sensitive files with AES-256-GCM (.senc) encryption and lock Strata with Face ID, Touch ID, or Passcode.</p>
+          </div>
+          <div class="card">
+            <h3>Built-in Text Editor</h3>
+            <p>Read and edit Markdown, JSON, configuration files, and source code directly inside the app.</p>
+          </div>
+          <div class="card">
+            <h3>Storage Analyzer &amp; Search</h3>
+            <p>Visualize storage usage across directories and search recursively through nested folders.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    
+    <footer>
+      <div>&copy; 2026 Kensaku Hoshi. All rights reserved.</div>
+      <div><a href="privacy.html">Privacy Policy</a> &middot; <a href="support.html">Support</a></div>
+    </footer>
+
+  </div>
+  
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('strata-lang', lang); } catch (e) {}
+    }
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('strata-lang'); } catch (e) {}
+      var pref = saved || (navigator.language && navigator.language.startsWith('ja') ? 'ja' : 'en');
+      setLang(pref);
+    })();
+  </script>
+
+</body>
+</html>
