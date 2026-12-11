@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service - Strata</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    .brand-title { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); }
+    nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    nav a.active, nav a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #082f49; }
+    h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 12px; }
+    h2 { font-size: 1.25rem; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; color: #f8fafc; }
+    p, li { color: #cbd5e1; }
+    .lead { font-size: 1.08rem; color: var(--muted); margin-bottom: 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin: 18px 0;
+    }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ja"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+    body.en span[data-lang="ja"], body.en a[data-lang="ja"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="Strata App Icon" />
+        <div>
+          <div class="brand-title">Strata</div>
+          <div class="brand-sub">Dual-Pane File Manager for iPhone &amp; iPad</div>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html" class=""><span data-lang="ja">ホーム</span><span data-lang="en">Home</span></a>
+        <a href="support.html" class=""><span data-lang="ja">サポート</span><span data-lang="en">Support</span></a>
+        <a href="privacy.html" class=""><span data-lang="ja">プライバシーポリシー</span><span data-lang="en">Privacy</span></a>
+        <a href="terms.html" class="active"><span data-lang="ja">利用規約</span><span data-lang="en">Terms</span></a>
+        <div class="lang-switch" aria-label="Language">
+          <button id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div data-lang="ja">
+        <h1>利用規約</h1>
+        <p class="lead">最終更新日：2026年12月11日</p>
+
+        <div class="card">
+          <p><strong>概要：</strong>本利用規約（以下「本規約」）は、Kensaku Hoshi（以下「開発者」）が提供する iPhone / iPad 向けアプリケーション「Strata - File Manager」（以下「本アプリ」）の利用条件を定めるものです。本アプリをダウンロードまたは利用することにより、ユーザーは本規約に同意したものとみなされます。</p>
+        </div>
+
+        <h2>1. 利用許諾</h2>
+        <p>開発者は、ユーザーが本規約および Apple Media Services 利用規約（App Store 標準エンドユーザー使用許諾契約を含みます）を遵守することを条件として、ユーザーが所有または管理する Apple 製デバイス上で本アプリを利用するための、非独占的かつ譲渡不能な利用権を許諾します。</p>
+
+        <h2>2. ユーザーデータとバックアップの責任</h2>
+        <p>本アプリは、端末内ストレージ、外部フォルダ、ローカルネットワーク上のファイルサーバー（SMB 2/3、WebDAV）、およびユーザーが任意で連携するクラウドストレージ上のファイルを閲覧・編集・移動・削除・圧縮・暗号化する機能を提供します。</p>
+        <ul>
+          <li>ファイルの上書き・削除・移動等の操作結果はユーザーの責任において管理されるものとし、重要なファイルは事前にバックアップを取ることを強く推奨します。</li>
+          <li>本アプリのファイル暗号化機能（<code>.senc</code> / AES-256-GCM）は端末内で完結しており、開発者はパスフレーズを保存・復元できません。パスフレーズを紛失した場合、データを復号できないことをあらかじめご了承ください。</li>
+        </ul>
+
+        <h2>3. 外部クラウドサービス・ネットワーク連携</h2>
+        <p>ユーザーは任意で Google Drive、Dropbox、Microsoft OneDrive 等の外部クラウドストレージや、ローカルネットワーク上の SMB / WebDAV サーバーを本アプリに接続できます。</p>
+        <ul>
+          <li>本アプリはユーザーの端末から対象サービスへ直接通信を行い、開発者の中継サーバーは介しません。</li>
+          <li>各外部サービスの利用にあたっては、それぞれの提供元が定める利用規約およびプライバシーポリシーを遵守してください。</li>
+          <li>外部サービスの仕様変更、障害、認証制限、提供終了等により本アプリからの連携が利用できなくなった場合であっても、開発者は責任を負いません。</li>
+        </ul>
+
+        <h2>4. 禁止事項</h2>
+        <p>ユーザーは、本アプリの利用にあたり以下の行為を行ってはなりません。</p>
+        <ul>
+          <li>法令または公序良俗に違反する目的での利用</li>
+          <li>第三者の著作権、プライバシー、その他の権利を侵害するファイルの違法な取得・共有</li>
+          <li>正当なアクセス権限を持たないサーバー、ネットワーク、またはクラウドアカウントへの不正接続</li>
+          <li>本アプリのリバースエンジニアリング、逆コンパイル、改変、または不正な再配布（適用法令で明示的に認められる範囲を除きます）</li>
+        </ul>
+
+        <h2>5. 知的財産権およびオープンソースソフトウェア</h2>
+        <p>本アプリに関する著作権その他の知的財産権は、開発者または正当な権利者に帰属します。なお、本アプリは <code>AMSMB2</code> / <code>libsmb2</code> 等のオープンソースソフトウェアを含んでおり、それらのライセンス条件が適用されます。</p>
+
+        <h2>6. プライバシー</h2>
+        <p>本アプリにおける情報の取り扱いおよび Google API Services User Data Policy への準拠については、<a href="privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+
+        <h2>7. 免責事項・責任の制限</h2>
+        <p>本アプリは「現状有姿（AS IS）」で提供され、特定目的への適合性、完全性、正確性、無中断・無エラー動作について明示または黙示を問わず保証するものではありません。開発者に故意または重過失がある場合を除き、本アプリの利用または利用不能によって生じたデータ消失、逸失利益、その他一切の損害について、開発者は責任を負いません。</p>
+
+        <h2>8. 規約およびアプリの変更</h2>
+        <p>開発者は、必要に応じて本アプリの機能変更・提供終了または本規約の改定を行うことがあります。重要な変更がある場合は本ページに掲載し、掲載後の本アプリの継続利用をもって変更後の規約に同意したものとみなされます。</p>
+
+        <h2>9. 準拠法および管轄</h2>
+        <p>本規約は日本法に準拠し、日本法に従って解釈されます。本アプリに関して紛争が生じた場合、開発者の所在地を管轄する日本の裁判所を第一審の専属的合意管轄裁判所とします。</p>
+
+        <h2>10. お問い合わせ</h2>
+        <p>本規約に関するお問い合わせは、<a href="mailto:kensaku.hoshi@gmail.com">kensaku.hoshi@gmail.com</a> または <a href="support.html">サポートページ</a> よりご連絡ください。</p>
+      </div>
+
+      <div data-lang="en">
+        <h1>Terms of Service</h1>
+        <p class="lead">Last updated: December 11, 2026</p>
+
+        <div class="card">
+          <p><strong>Overview:</strong> These Terms of Service ("Terms") govern your use of the iPhone and iPad application <strong>Strata - File Manager</strong> ("Strata" or the "App"), provided by Kensaku Hoshi ("Developer"). By downloading or using the App, you agree to be bound by these Terms.</p>
+        </div>
+
+        <h2>1. License</h2>
+        <p>Subject to your compliance with these Terms and the Apple Media Services Terms and Conditions (including Apple's Standard Licensed Application End User License Agreement), Developer grants you a limited, non-exclusive, non-transferable, revocable license to download and use the App on Apple-branded devices that you own or control.</p>
+
+        <h2>2. User Data &amp; Backup Responsibility</h2>
+        <p>Strata provides tools to browse, edit, copy, move, delete, archive, and encrypt files across local device storage, external folders, local network servers (SMB 2/3, WebDAV), and optional user-configured cloud storage accounts.</p>
+        <ul>
+          <li>You are solely responsible for your files and any modifications or deletions you perform. We strongly recommend maintaining regular backups of important data.</li>
+          <li>On-device file encryption (<code>.senc</code> using AES-256-GCM) is performed locally on your device. Developer never receives, stores, or can recover your encryption passphrases. If you lose a passphrase, the encrypted file cannot be recovered.</li>
+        </ul>
+
+        <h2>3. Third-Party Cloud &amp; Network Services</h2>
+        <p>You may optionally connect Strata to third-party services—including Google Drive, Dropbox, Microsoft OneDrive, or your own SMB / WebDAV servers.</p>
+        <ul>
+          <li>Connections occur directly between your device and the selected service without any developer-operated intermediary server.</li>
+          <li>Your use of any third-party service is subject to that provider's own terms of service and privacy policy.</li>
+          <li>Developer is not responsible for interruptions, API changes, account restrictions, or discontinuation of third-party services.</li>
+        </ul>
+
+        <h2>4. Acceptable Use</h2>
+        <p>You agree not to use the App to:</p>
+        <ul>
+          <li>Violate any applicable local, national, or international law or regulation</li>
+          <li>Infringe the intellectual property, privacy, or other rights of third parties</li>
+          <li>Access any network, server, or cloud storage account without authorization</li>
+          <li>Reverse engineer, decompile, modify, or redistribute the App except to the extent expressly permitted by applicable law</li>
+        </ul>
+
+        <h2>5. Intellectual Property &amp; Open Source Software</h2>
+        <p>All rights, title, and interest in and to the App remain with Developer and respective licensors. Strata incorporates open-source components (such as <code>AMSMB2</code> / <code>libsmb2</code>) governed by their respective open-source licenses.</p>
+
+        <h2>6. Privacy</h2>
+        <p>Please review our <a href="privacy.html">Privacy Policy</a> for information about how Strata protects your privacy and complies with the Google API Services User Data Policy.</p>
+
+        <h2>7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p>The App is provided "AS IS" and "AS AVAILABLE," without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. To the fullest extent permitted by applicable law, Developer shall not be liable for any indirect, incidental, special, consequential, or data-loss damages arising out of or related to your use of or inability to use the App.</p>
+
+        <h2>8. Changes to the App and Terms</h2>
+        <p>Developer may update, modify, or discontinue features of the App or revise these Terms at any time. Updated Terms will be posted on this page with a revised date. Continued use of the App after changes take effect constitutes acceptance of the revised Terms.</p>
+
+        <h2>9. Governing Law</h2>
+        <p>These Terms are governed by and construed in accordance with the laws of Japan, without regard to conflict-of-law principles. Any disputes arising from these Terms or the App shall be subject to the exclusive jurisdiction of the competent courts of Japan.</p>
+
+        <h2>10. Contact</h2>
+        <p>If you have any questions about these Terms, please contact <a href="mailto:kensaku.hoshi@gmail.com">kensaku.hoshi@gmail.com</a> or visit our <a href="support.html">Support page</a>.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div>&copy; 2026 Kensaku Hoshi. All rights reserved.</div>
+      <div><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="support.html">Support</a></div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('strata-lang', lang); } catch (e) {}
+    }
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('strata-lang'); } catch (e) {}
+      var pref = saved || (navigator.language && navigator.language.startsWith('ja') ? 'ja' : 'en');
+      setLang(pref);
+    })();
+  </script>
+</body>
+</html>
